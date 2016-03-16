@@ -1,4 +1,4 @@
-This guide assume you've already setup <a href="https://github.com/graphql-elixir/plug_graphql">plug_graphql</a>.
+This guide assumes you've already setup <a href="https://github.com/graphql-elixir/plug_graphql">plug_graphql</a>.
 
 Create a new plug: `lib/plugs/authenticate.ex`
 
