@@ -68,7 +68,7 @@ defmodule TestSchema do
             },
             resolve: fn(obj, args, info) -> 
               ### HERE
-              info[:user]
+              info[:root_value][:user]
             end
           }
         }
