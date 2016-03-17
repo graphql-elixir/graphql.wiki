@@ -34,7 +34,7 @@ The way this is done is by taking the currently logged in user from our Phoenix 
 
 1\. Setup <a href="https://github.com/graphql-elixir/plug_graphql">plug_graphql</a>
 
-2\. If you've haven't already setup authentication for your Phoenix app you will need to create a new plug to set the current_user in conn's assigns map. This plug assumes that you've already set the user's session via  something like `put_session(conn, :user_id, user.id)` in one of your controllers.
+2\. If you've haven't already setup authentication for your Phoenix app you will need to create a new plug to set the current_user in conn's assigns map. This plug assumes that you've already set the user's session via  something like `put_session(conn, :user_id, user.id)` in one of your controllers when they logged in.
 
 `lib/plugs/authenticate.ex`:
 
