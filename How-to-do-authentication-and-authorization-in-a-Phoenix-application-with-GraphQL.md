@@ -1,6 +1,42 @@
+This guide assumes you have a <a href="http://www.phoenixframework.org">Phoenix</a> application, are using <a href="https://github.com/graphql-elixir/graphql-elixir">graphql-elixir</a>, and want to perform authorization so that user's only have access to the data they should have access to.
+
+In order to accomplish this we need to do our authorization check in our GraphQL resolve functions:
+
+```elixir
+defmodule TestSchema do
+  def schema do
+    %GraphQL.Schema{
+      query: %GraphQL.Type.ObjectType{
+        name: "Hello",
+        fields: %{
+          greeting: %{
+            type: %GraphQL.Type.String{},
+            args: %{
+              name: %{
+                type: %GraphQL.Type.String{}
+              }
+            },
+            resolve: fn(obj, input, context) -> 
+              ### PERFORM AUTHORIZATION HERE
+              context[:root_value][:current_user]
+            end
+          }
+        }
+      }
+    }
+  end
+end
+```
+
+We need access to the currently logged in user from these functions.
+
+The way this is done is by taking the currently logged in user from our Phoenix session and passing it to GraphQL in a way that will make it accessible via the `context` argument shown above.
+
 1\. Setup <a href="https://github.com/graphql-elixir/plug_graphql">plug_graphql</a>
 
-2\. If you've haven't already setup authentication for your Phoenix app you will need to create a new plug to set the current_user in conn's assigns map: `lib/plugs/authenticate.ex`
+2\. If you've haven't already setup authentication for your Phoenix app you will need to create a new plug to set the current_user in conn's assigns map. This plug assumes that you've already set the user's session via  something like `put_session(conn, :user_id, user.id)` in one of your controllers.
+
+`lib/plugs/authenticate.ex`:
 
 ```elixir
 defmodule YourApp.Plugs.Authenticate do
@@ -24,7 +60,7 @@ defmodule YourApp.Plugs.Authenticate do
 end
 ```
 
-3\. Update `web/router.ex` to use the Plug (if you haven't already) and config `GraphQL.Plug.Endpoint` with the function that will accept `conn` and return `root_value`.
+3\. Update `web/router.ex` to use the Plug and config `GraphQL.Plug.Endpoint` with the function that will accept `conn` and return `root_value`.
 
 ```elixir
   pipeline :api do
@@ -72,9 +108,9 @@ defmodule TestSchema do
                 type: %GraphQL.Type.String{}
               }
             },
-            resolve: fn(obj, args, info) -> 
+            resolve: fn(obj, input, context) -> 
               ### HERE
-              info[:root_value][:current_user]
+              context[:root_value][:current_user]
             end
           }
         }
