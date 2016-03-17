@@ -46,6 +46,7 @@ defmodule YourApp.Plugs.Authenticate do
   def init(default), do: default
 
   def call(conn, _default) do
+    # We assume the user is already logged in and has their session set
     user_id = get_session(conn, :user_id)
     if user_id do
       user = YourApp.Repo.get!(YourApp.User, user_id)
