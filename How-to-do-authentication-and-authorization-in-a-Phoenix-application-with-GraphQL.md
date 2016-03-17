@@ -80,13 +80,16 @@ end
   end
 ```
 
-4\. Create a function that accepts `conn` and returns a Map for root_value:
+4\. Create a function that accepts `conn` and returns a Map for `root_value`. Note that whatever we return here will be made available in our `resolve/3` functions. So if you wanted access to something more than just the `current_user`, you can add it to the Map you return here:
 
 ```elixir
 defmodule GraphQL.Schema.Root do
   ... other code
 
   def root_value(conn) do
+    # The map we return here will be made available to our resolve/3 functions.
+    # We can include any data we want, however right now we're only interested in
+    # the currently logged in user.
     %{current_user: conn.assigns[:current_user]}
   end
 end
