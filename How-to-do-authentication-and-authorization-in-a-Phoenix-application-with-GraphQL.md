@@ -15,6 +15,7 @@ defmodule YourApp.Plugs.Authenticate do
       user = YourApp.Repo.get!(YourApp.User, user_id)
       assign(conn, :current_user, user)
     else
+      # TODO: Add support for returning a JSON error for JSON requests
       conn
         |> put_flash(:error, 'You need to be signed in to view this page.')
         |> redirect(to: "/")
